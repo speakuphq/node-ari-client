@@ -280,7 +280,7 @@ module.exports = function(grunt) {
     var taskDone = this.async();
     var options = this.options({});
 
-    var request = require('request');
+    var axios = require('axios');
     var fs = require('fs');
     var util = require('util');
     var async = require('async');
@@ -316,17 +316,22 @@ module.exports = function(grunt) {
         options.username,
         options.password
       );
-      request(url, function (err, resp, body) {
-        var filename = util.format(
-          '%s/test/fixtures/%s.json',
-          __dirname,
-          fixtureName
-        );
-        var content = body.replace(/ari\.js/g, 'localhost');
-        fs.writeFileSync(filename, content);
 
-        done();
-      });
+      axios.get(url)
+        .then(function (response) {
+          var filename = util.format(
+            '%s/test/fixtures/%s.json',
+            __dirname,
+            fixtureName
+          );
+          var content = response.data.replace(/ari\.js/g, 'localhost');
+          fs.writeFileSync(filename, content);
+
+          done();
+        })
+        .catch(function (error) {
+          console.error(error);
+        });
     }
   });
 };
