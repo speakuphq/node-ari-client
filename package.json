@@ -27,7 +27,7 @@
     "backoff-func": "^0.1.2",
     "bluebird": "^3.5.2",
     "lodash": "^4.17.10",
-    "request": "^2.34.0",
+    "axios": "^1.6.0",
     "swagger-client": "2.0.26",
     "uuid": "^3.0.0",
     "ws": "^6.0.0"
@@ -48,5 +48,8 @@
     "mustache": "^2.2.1",
     "nyc": "^15.0.0",
     "portfinder": "^1.0.6"
+  },
+  "resolutions": {
+    "cookiejar": "2.1.4"
   }
 }
