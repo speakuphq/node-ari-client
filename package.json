@@ -9,7 +9,6 @@
   ],
   "main": "./lib/client.js",
   "scripts": {
-    "preinstall": "npx npm-force-resolutions",
     "pretest": "npm run lint",
     "test": "nyc mocha",
     "lint": "jshint . --verbose"
@@ -47,28 +46,14 @@
     "mocha": "^5.2.0",
     "moment": "^2.6.0",
     "mustache": "^2.2.1",
-    "npm-force-resolutions": "^0.0.10",
     "nyc": "^15.0.0",
     "portfinder": "^1.0.6"
   },
-  "resolutions": {
-    "cookiejar": "2.1.4"
-  },
-  "files": [
-    "lib",
-    "node_modules",
-    "editorconfig",
-    ".jshintrc",
-    ".jshintignore",
-    ".nvmrc",
-    ".nycrc",
-    ".travis.yml",
-    "bitbucket-pipelines.yml",
-    "CHANGELOG.md",
-    "LICENSE",
-    "package.json",
-    "package-lock.json",
-    "publish.sh",
-    "README.md"
-  ]
+  "overrides": {
+    "swagger-client": {
+      "dependencies": {
+        "cookiejar": "2.1.4"
+      }
+    }
+  }
 }
