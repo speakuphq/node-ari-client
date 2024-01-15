@@ -48,3 +48,8 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+
+# unit testing
+coverage
+.nyc_output
