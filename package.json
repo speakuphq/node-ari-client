@@ -1,5 +1,5 @@
 {
-  "name": "ari-client",
+  "name": "@speakup.com/node-ari-client",
   "version": "2.2.0",
   "description": "JavaScript client for Asterisk REST Interface.",
   "homepage": "https://github.com/asterisk/node-ari-client",
