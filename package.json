@@ -25,10 +25,10 @@
   "license": "Apache-2.0",
   "author": "Samuel Fortier-Galarneau",
   "dependencies": {
+    "axios": "^1.6.0",
     "backoff-func": "^0.1.2",
     "bluebird": "^3.5.2",
     "lodash": "^4.17.10",
-    "axios": "^1.6.0",
     "swagger-client": "2.0.26",
     "uuid": "^3.0.0",
     "ws": "^6.0.0"
@@ -38,15 +38,16 @@
   },
   "devDependencies": {
     "async": "^2.6.1",
+    "env-test": "^1.0.0",
     "grunt": "^1.0.1",
     "grunt-cli": "^1.2.0",
     "grunt-jsdoc": "^2.1.0",
     "hock": "^1.3.1",
-    "env-test": "^1.0.0",
     "jshint": "^2.9.2",
     "mocha": "^5.2.0",
     "moment": "^2.6.0",
     "mustache": "^2.2.1",
+    "npm-force-resolutions": "^0.0.10",
     "nyc": "^15.0.0",
     "portfinder": "^1.0.6"
   },
