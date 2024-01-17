@@ -317,7 +317,10 @@ module.exports = function(grunt) {
         options.password
       );
 
-      axios.get(url)
+      axios.get(url, { headers: {
+        'Authorization':
+        `Basic ${Buffer.from(`${options.username}:${options.password}`).toString('base64')}`
+      }})
         .then(function (response) {
           var filename = util.format(
             '%s/test/fixtures/%s.json',
