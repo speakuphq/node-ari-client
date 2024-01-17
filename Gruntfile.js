@@ -280,7 +280,7 @@ module.exports = function(grunt) {
     var taskDone = this.async();
     var options = this.options({});
 
-    var axios = require('axios');
+    var fetch = require('node-fetch');
     var fs = require('fs');
     var util = require('util');
     var async = require('async');
@@ -317,19 +317,20 @@ module.exports = function(grunt) {
         options.password
       );
 
-      axios.get(url)
-        .then(function (response) {
+      fetch(url)
+        .then(response => response.text())
+        .then(data => {
           var filename = util.format(
             '%s/test/fixtures/%s.json',
             __dirname,
             fixtureName
           );
-          var content = response.data.replace(/ari\.js/g, 'localhost');
+          var content = data.replace(/ari\.js/g, 'localhost');
           fs.writeFileSync(filename, content);
 
           done();
         })
-        .catch(function (error) {
+        .catch(error => {
           console.error(error);
         });
     }
