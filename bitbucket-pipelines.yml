@@ -1,0 +1,37 @@
+image: node:18.18.2
+pipelines:
+  branches:
+    main:
+      - step: &installDependencies
+          name: Install dependencies
+          caches:
+            - node
+          script:
+            - npm install
+            - npm audit --omit=dev
+          artifacts:
+            - node_modules/**
+      - step: &checkLintErrors
+          name: Check lint errors
+          script:
+            - npm run lint
+      - step: &runUnitTests
+          name: Run unit tests
+          script:
+            - npm run test
+      - step:
+          name: Publish
+          deployment: production
+          trigger: manual
+          script:
+            - ./publish.sh
+    "**":
+      - step: *installDependencies
+      - step: *checkLintErrors
+      - step: *runUnitTests
+      - step:
+          name: Publish
+          deployment: test
+          trigger: manual
+          script:
+            - ./publish.sh

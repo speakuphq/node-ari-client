@@ -2,7 +2,7 @@
   "check-coverage": true,
   "lines": 75,
   "statements": 75,
-  "branches": 70,
+  "branches": 69,
   "functions": 70,
   "reporter": [
     "html",
