@@ -8,7 +8,7 @@ pipelines:
             - node
           script:
             - npm install
-            - npm audit --omit=dev
+            - npm run audit
           artifacts:
             - node_modules/**
       - step: &checkLintErrors
